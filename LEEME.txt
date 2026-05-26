@@ -1,0 +1,50 @@
+# Girbau Genius GS70 · Web App (PWA) de fichas de instalación
+
+App instalable para móvil con pestañas por modelo (GS7009 → GS7032).
+Funciona SIN CONEXIÓN una vez abierta la primera vez. Arranca en modo claro
+(alta legibilidad a pleno sol); el botón ☀/☾ de arriba permite pasar a oscuro si quieres.
+Recuerda el último modelo consultado.
+
+## Contenido de la carpeta
+- index.html ............ la app (todos los datos están aquí dentro)
+- manifest.json ......... define el icono y el nombre en la pantalla de inicio
+- service-worker.js ..... permite el funcionamiento sin conexión
+- icon-192.png / icon-512.png / icon-512-maskable.png ... iconos
+
+IMPORTANTE: una PWA necesita servirse desde una URL https para poder
+instalarse y funcionar offline. Abrir index.html con doble clic (file://) NO
+activa el modo offline ni la instalación. Por eso se sube a GitHub Pages (gratis).
+
+---
+
+## Subir a GitHub Pages · paso a paso
+
+1. Entra en https://github.com y, si no tienes cuenta, créala (gratis).
+2. Arriba a la derecha, "+" → New repository.
+   - Repository name: genius-fichas (o el que quieras)
+   - Marca Public → Create repository.
+3. En la página del repo vacío: Add file → Upload files.
+   - Arrastra TODOS los archivos de esta carpeta (index.html, manifest.json,
+     service-worker.js y los tres .png). Sube el contenido, no la carpeta.
+   - Abajo pulsa Commit changes.
+4. Ve a la pestaña Settings (del repo) → en el menú izquierdo, Pages.
+   - En Branch elige "main" y carpeta "/ (root)" → Save.
+5. Espera 1–2 minutos y recarga. Aparecerá la URL:
+   https://TU-USUARIO.github.io/genius-fichas/
+
+## Instalar en el móvil
+Abre esa URL en el móvil (con conexión la primera vez):
+- Android (Chrome): saldrá un aviso "Instalar", o menú ⋮ → Instalar app / Añadir a pantalla de inicio.
+- iPhone (Safari): botón Compartir (cuadrado con flecha) → Añadir a pantalla de inicio.
+
+Tras instalarla y abrirla una vez, ya funciona sin conexión en la sala de máquinas.
+
+## Actualizar datos en el futuro
+Los datos están en index.html, en la lista MODELOS al principio del <script>.
+Tras editar y volver a subir el archivo, abre service-worker.js y cambia
+genius-gs70-v1 por genius-gs70-v2 (sube +1 cada vez). Eso fuerza la
+actualización en los móviles que ya la tengan instalada.
+
+---
+Datos del Manual Girbau Genius · Cód. 11970787 · Rev. 02/0423.
+Instalación y conexiones reservadas al Servicio Técnico Autorizado (STA).

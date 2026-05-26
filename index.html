@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#10242a">
+<title>Girbau Genius · Fichas</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Genius">
+<style>
+  :root{
+    --ink:#10242a; --teal:#0f8a93; --teal-deep:#0a5e64; --tealbg:#e8f3f3;
+    --yellow:#f2c200; --amber:#f08a00; --red:#d6322b; --line:#cdd6d4;
+    --bg:#f4f1ea; --card:#ffffff; --soft:#f5f7f6; --grey:#5e6b67; --txt:#10242a;
+    --head:#10242a; --headtxt:#ffffff;
+  }
+  html[data-theme="dark"]{
+    --ink:#e8eeec; --teal:#39c2cc; --teal-deep:#39c2cc; --tealbg:#16302f;
+    --line:#28403e; --bg:#0c1719; --card:#13262a; --soft:#16292d; --grey:#9fb2af; --txt:#e8eeec;
+    --head:#06181b; --headtxt:#eaf3f2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{background:var(--bg);color:var(--txt);font-family:'Helvetica Neue',Arial,sans-serif;}
+  body{padding-bottom:env(safe-area-inset-bottom);}
+
+  /* ---- top bar ---- */
+  header{
+    position:sticky;top:0;z-index:30;background:var(--head);color:var(--headtxt);
+    padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;
+    display:flex;align-items:center;justify-content:space-between;
+    border-bottom:3px solid var(--yellow);
+  }
+  header .brand{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);font-weight:700;}
+  header h1{font-size:19px;font-weight:800;letter-spacing:-.3px;margin-top:1px;}
+  .theme-btn{
+    background:transparent;border:1.5px solid rgba(255,255,255,.3);color:var(--headtxt);
+    width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  /* ---- tabs ---- */
+  .tabs{
+    position:sticky;top:0;z-index:20;background:var(--head);
+    display:flex;gap:7px;overflow-x:auto;padding:10px 16px 12px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    box-shadow:0 4px 10px rgba(0,0,0,.12);
+  }
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:0 0 auto;background:rgba(255,255,255,.07);color:#bcd0cf;border:1.5px solid transparent;
+    padding:9px 15px;border-radius:30px;font-size:14px;font-weight:700;cursor:pointer;
+    letter-spacing:.3px;transition:.15s;white-space:nowrap;
+  }
+  .tab.active{background:var(--yellow);color:#10242a;}
+  .tab small{display:block;font-size:9px;font-weight:600;opacity:.7;letter-spacing:0;margin-top:1px;}
+  .tab.active small{opacity:.65;}
+
+  /* ---- content ---- */
+  main{padding:14px 14px 40px;max-width:760px;margin:0 auto;}
+  .ficha{display:none;animation:fade .25s ease;}
+  .ficha.show{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  .hero{
+    background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;
+    display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;
+    box-shadow:0 1px 0 var(--line);
+  }
+  .hero h2{font-size:32px;font-weight:800;letter-spacing:-.5px;line-height:1;}
+  .hero .sub{font-size:12px;color:var(--grey);margin-top:3px;}
+  .hero .cap{text-align:right;}
+  .hero .cap b{font-size:28px;font-weight:800;color:var(--teal-deep);display:block;line-height:1;}
+  .hero .cap span{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--grey);}
+
+  .heat{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+  .heat span{font-size:11px;font-weight:700;padding:5px 10px;border:1.4px solid var(--line);border-radius:20px;color:var(--teal-deep);letter-spacing:.3px;}
+
+  .block{background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px;}
+  .bh{background:var(--ink);color:var(--bg);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:9px 15px;display:flex;justify-content:space-between;}
+  html[data-theme="dark"] .bh{background:#04161a;color:var(--teal);}
+  .bh em{color:var(--yellow);font-style:normal;font-weight:700;}
+  .kv{display:flex;justify-content:space-between;padding:9px 15px;border-bottom:1px solid var(--line);font-size:14.5px;}
+  .kv:last-child{border-bottom:none;}
+  .kv .k{color:var(--grey);}
+  .kv .v{font-weight:700;text-align:right;}
+  .kv .v i{color:var(--grey);font-weight:400;font-style:normal;font-size:13px;}
+  .kv:nth-child(even){background:var(--soft);}
+
+  /* tables */
+  .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:430px;}
+  th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:center;}
+  thead th{background:var(--teal-deep);color:#fff;font-size:11px;text-transform:uppercase;letter-spacing:.3px;position:sticky;}
+  html[data-theme="dark"] thead th{background:#0c4044;}
+  tbody th{background:var(--tealbg);text-align:left;font-weight:700;font-size:12px;}
+  td:last-child,th:last-child{border-right:none;}
+  .grp td{background:var(--soft);text-align:left;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--teal-deep);}
+
+  /* req comunes */
+  .req{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+  .req .r{padding:9px 15px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);}
+  .req .r:nth-child(2n){border-right:none;}
+  .req .r:nth-last-child(-n+2){border-bottom:none;}
+  .req .r .k{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:var(--grey);margin-bottom:2px;}
+  .req .r .v{font-weight:700;color:var(--teal-deep);font-size:13px;}
+
+  .warn{background:rgba(214,50,43,.09);border-left:4px solid var(--red);padding:11px 14px;font-size:12.5px;border-radius:0 10px 10px 0;margin-bottom:12px;line-height:1.45;}
+  .warn b{color:var(--red);}
+
+  .lbl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--teal-deep);margin:16px 4px 7px;}
+
+  /* offline pill + install */
+  .toast{
+    position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(120px);
+    background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:30px;font-size:13px;font-weight:600;
+    z-index:50;transition:transform .3s;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:90%;
+  }
+  html[data-theme="dark"] .toast{background:var(--teal);color:#04161a;}
+  .toast.show{transform:translateX(-50%) translateY(0);}
+  .toast button{margin-left:10px;background:var(--yellow);color:#10242a;border:none;padding:6px 12px;border-radius:20px;font-weight:800;font-size:12px;}
+
+  footer{text-align:center;font-size:10.5px;color:var(--grey);padding:20px 16px 30px;letter-spacing:.4px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand">Girbau Genius · GS70</div>
+    <h1>Fichas de instalación</h1>
+  </div>
+  <button class="theme-btn" id="themeBtn" aria-label="Cambiar tema">☀</button>
+</header>
+
+<nav class="tabs" id="tabs"></nav>
+
+<main id="main"></main>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  GIRBAU S.A. · Cód. 11970787 · Rev. 02/0423 · CE · UKCA<br>
+  Funciona sin conexión · Datos del manual oficial
+</footer>
+
+<script>
+/* ===================== DATOS ===================== */
+const MODELOS = [
+  {
+    id:"GS7009", cap:"9,6 kg", g:"Factor G 400",
+    heat:["H · agua caliente","E/ER · eléctrica","Desagüe bomba (opc.)"],
+    dim:[["Altura (A)","1177 mm","1325"],["Anchura (B)","685 mm","720"],["Profundidad (C)","818 mm","870"],["Ø boca de carga","375 mm"],["Ø / long. tambor","536 / 381 mm"]],
+    peso:[["Peso neto","171 kg"],["Peso c/ embalaje","187 kg"],["Carga estática","214 kg"],["Carga dinámica","64 kg @ 19,3 Hz"],["Nivel sonoro · IP","<61 dBA · IP24"]],
+    agua:[["Conexión (×3)","3/4\" BSP"],["Presión","2–6 bar"],["Caudal @4 bar","60 l/min"],["Temp. máx.","90 °C (WRAS 85)"]],
+    des:[["Diámetro","Ø 76 mm"],["Capacidad caudal","3,20 l/s"],["Inclinación mín.","2 %"],["Codo","45°"]],
+    elec:[
+      ["grp","Sin calefacción (H) / Vapor (V) — incl. desagüe bomba"],
+      ["H/V (o desagüe bomba)","200–240 V","1~ / 2~ / 3~","2 + PE","2,5","6"],
+      ["grp","Calefacción eléctrica (E / ER)"],
+      ["E/ER","200–240 V","1~","2 + PE","6","25"],
+      ["E/ER","200–240 V","3~","3 + PE","6","25"],
+      ["E","380–415 V","3N~","3 + N + PE","2,5","16"]
+    ],
+    cons:[
+      ["Sin calefacción (H)","200–240 V","1~","0,5","2,4–2,0"],
+      ["Sin calef. + desagüe bomba","200–240 V","1~","0,6","3,5–2,9"],
+      ["Eléctrica reducida 4 kW (ER)","200–240 V","1~","3,0–4,2","15,2–17,8"],
+      ["Eléctrica normal 6 kW (E)","200–240 V","1~","4,4–6,2","16,0–18,8"],
+      ["Eléctrica normal 6 kW (E)","200–240 V","3~","4,4–6,2","13,3–15,5"],
+      ["Eléctrica normal 6 kW (E)","380–415 V","3~","5,2–6,2","8,8–9,4"]
+    ],
+    warn:"Esperar 5 min para descargar los condensadores del variador. Retirar las fijaciones de transporte (frontal y posterior) antes de la puesta en marcha."
+  },
+  {
+    id:"GS7013", cap:"14,0 kg", g:"Factor G 450",
+    heat:["H · agua caliente","E · eléctrica","V · vapor"],
+    dim:[["Altura (A)","1325 mm","1482"],["Anchura (B)","796 mm","860"],["Profundidad (C)","863 mm","980"],["Ø boca de carga","375 mm"],["Ø / long. tambor","620 / 416 mm"]],
+    peso:[["Peso neto","316 kg"],["Peso c/ embalaje","338 kg"],["Carga estática","379 kg"],["Carga dinámica","115 kg @ 17,9 Hz"],["Nivel sonoro · IP","<60 dBA · IP24"]],
+    agua:[["Conexión (×3)","3/4\" BSP"],["Presión","2–6 bar"],["Caudal @4 bar","60 l/min"],["Temp. máx.","90 °C (WRAS 85)"]],
+    des:[["Desagüe Ø","76 mm · 3,35 l/s"],["Vapor conexión","1/2\" BSP"],["Vapor presión","6 bar (máx 10)"],["Vapor caudal","80 kg/h"]],
+    elec:[
+      ["grp","Sin calefacción (H) / Vapor (V)"],
+      ["H/V","200–240 V","1~ / 2~ / 3~","2 + PE","2,5","8"],
+      ["grp","Calefacción eléctrica (E)"],
+      ["E","200–240 V","3~","3 + PE","10","40"],
+      ["E","380–415 V","3N~","3 + N + PE","6","25"]
+    ],
+    cons:[
+      ["Sin calefacción (H) / Vapor (V)","200–240 V","1~","0,9","5,0–4,2"],
+      ["Eléctrica (E)","200–240 V","3~","8,7–12,3","26,0–30,5"],
+      ["Eléctrica (E)","380–415 V","3~","10,4–12,3","17,0–18,3"]
+    ],
+    warn:"La electroválvula de vapor y el filtro se envían dentro del tambor. Retirar fijaciones de transporte."
+  },
+  {
+    id:"GS7018", cap:"19,6 kg", g:"Factor G 450",
+    heat:["H · agua caliente","E · eléctrica","V · vapor"],
+    dim:[["Altura (A)","1433 mm","1604"],["Anchura (B)","870 mm","922"],["Profundidad (C)","945 mm","1017"],["Ø boca de carga","470 mm"],["Ø / long. tambor","700 / 459 mm"]],
+    peso:[["Peso neto","411 kg"],["Peso c/ embalaje","434 kg"],["Carga estática","499 kg"],["Carga dinámica","119 kg @ 16,9 Hz"],["Nivel sonoro · IP","<63 dBA · IP24"]],
+    agua:[["Conexión (×3)","3/4\" BSP"],["Presión","2–6 bar"],["Caudal @4 bar","60 l/min"],["Temp. máx.","90 °C (WRAS 85)"]],
+    des:[["Desagüe Ø","76 mm · 3,60 l/s"],["Vapor conexión","1/2\" BSP"],["Vapor presión","6 bar (máx 10)"],["Vapor caudal","80 kg/h"]],
+    elec:[
+      ["grp","Sin calefacción (H) / Vapor (V)"],
+      ["H/V","200–240 V","1~ / 2~ / 3~","2 + PE","2,5","8"],
+      ["grp","Calefacción eléctrica (E)"],
+      ["E","200–240 V","3~","3 + PE","16","50"],
+      ["E","380–415 V","3N~","3 + N + PE","10","32"]
+    ],
+    cons:[
+      ["Sin calefacción (H) / Vapor (V)","200–240 V","1~","1,3","6,9–5,8"],
+      ["Eléctrica (E)","200–240 V","3~","10,8–15,4","32,4–38,0"],
+      ["Eléctrica (E)","380–415 V","3~","13,0–15,4","21,2–22,8"]
+    ],
+    warn:"Electroválvula de vapor y filtro dentro del tambor. Retirar fijaciones de transporte."
+  },
+  {
+    id:"GS7024", cap:"26,6 kg", g:"Factor G 400",
+    heat:["H · agua caliente","E · eléctrica","V · vapor"],
+    dim:[["Altura (A)","1470 mm","1660"],["Anchura (B)","975 mm","1064"],["Profundidad (C)","1132 mm","1324"],["Ø boca de carga","470 mm"],["Ø / long. tambor","765 / 520 mm"]],
+    peso:[["Peso neto","589 kg"],["Peso c/ embalaje","626 kg"],["Carga estática","709 kg"],["Carga dinámica","186 kg @ 16,1 Hz"],["Nivel sonoro · IP","<70 dBA · IP24"]],
+    agua:[["Conexión (×3)","3/4\" BSP"],["Presión","2–6 bar"],["Caudal @4 bar","60 l/min"],["Temp. máx.","90 °C (WRAS 85)"]],
+    des:[["Diámetro","Ø 76 mm"],["Capacidad caudal","3,75 l/s"],["Inclinación · codo","2 % · 45°"],["Vapor (V)","consultar STA"]],
+    elec:[
+      ["grp","Sin calefacción (H) / Vapor (V)"],
+      ["H/V","200–240 V","1~ / 2~","2 + PE","2,5","16"],
+      ["H/V","200–240 V","3~","2 + PE","2,5","6"],
+      ["H/V","380–480 V","3~","2 + PE","2,5","6"],
+      ["grp","Calefacción eléctrica (E)"],
+      ["E","200–240 V","3~","3 + PE","25","63"],
+      ["E","380–415 V","3~","3 + PE","10","40"],
+      ["E","440–480 V","3~","3 + PE","10","32"]
+    ],
+    cons:[
+      ["Sin calefacción (H) / Vapor (V)","200–240 V","1~","1,4","9,5–7,9"],
+      ["Sin calefacción (H) / Vapor (V)","200–240 V","3~","1,4","4,4–3,7"],
+      ["Sin calefacción (H) / Vapor (V)","380–480 V","3~","1,4","2,3–1,8"],
+      ["Eléctrica (E)","200–240 V","3~","14,2–20,2","41,5–48,9"],
+      ["Eléctrica (E)","380–415 V","3~","17,0–20,1","26,0–28,2"],
+      ["Eléctrica (E)","440–480 V","3~","17,1–20,2","22,6–24,4"]
+    ],
+    warn:"Transporte con carretilla por la base. Retirar fijaciones de transporte antes de la puesta en marcha."
+  },
+  {
+    id:"GS7028", cap:"30,5 kg", g:"Factor G 400",
+    heat:["H · agua caliente","E · eléctrica","V · vapor"],
+    dim:[["Altura (A)","1470 mm","1660"],["Anchura (B)","975 mm","1064"],["Profundidad (C)","1218 mm","1324"],["Ø boca de carga","470 mm"],["Ø / long. tambor","765 / 597 mm"]],
+    peso:[["Peso neto","627 kg"],["Peso c/ embalaje","664 kg"],["Carga estática","764 kg"],["Carga dinámica","190 kg @ 16,1 Hz"],["Nivel sonoro · IP","<70 dBA · IP24"]],
+    agua:[["Conexión (×3)","3/4\" BSP"],["Presión","2–6 bar"],["Caudal @4 bar","60 l/min"],["Temp. máx.","90 °C (WRAS 85)"]],
+    des:[["Diámetro","Ø 76 mm"],["Capacidad caudal","3,83 l/s"],["Inclinación · codo","2 % · 45°"],["Vapor (V)","consultar STA"]],
+    elec:[
+      ["grp","Sin calefacción (H) / Vapor (V)"],
+      ["H/V","200–240 V","1~ / 2~","2 + PE","2,5","16"],
+      ["H/V","200–240 V","3~","2 + PE","2,5","6"],
+      ["H/V","380–480 V","3~","2 + PE","2,5","6"],
+      ["grp","Calefacción eléctrica (E)"],
+      ["E","200–240 V","3~","3 + PE","25","63"],
+      ["E","380–415 V","3~","3 + PE","10","40"],
+      ["E","440–480 V","3~","3 + PE","10","32"]
+    ],
+    cons:[
+      ["Sin calefacción (H) / Vapor (V)","200–240 V","1~","1,4","9,5–7,9"],
+      ["Sin calefacción (H) / Vapor (V)","200–240 V","3~","1,5","4,7–3,9"],
+      ["Sin calefacción (H) / Vapor (V)","380–480 V","3~","1,5","2,5–2,0"],
+      ["Eléctrica (E)","200–240 V","3~","14,2–20,2","41,5–48,9"],
+      ["Eléctrica (E)","380–415 V","3~","17,0–20,1","26,0–28,2"],
+      ["Eléctrica (E)","440–480 V","3~","17,1–20,2","22,6–24,5"]
+    ],
+    warn:"Transporte con carretilla por la base. Retirar fijaciones de transporte antes de la puesta en marcha."
+  },
+  {
+    id:"GS7032", cap:"35,4 kg", g:"Factor G 400",
+    heat:["H · agua caliente","E · eléctrica","V · vapor"],
+    dim:[["Altura (A)","1478 mm","1660"],["Anchura (B)","1037 mm","1064"],["Profundidad (C)","1223 mm","1324"],["Ø boca de carga","470 mm"],["Ø / long. tambor","825 / 597 mm"]],
+    peso:[["Peso neto","670 kg"],["Peso c/ embalaje","707 kg"],["Carga estática","829 kg"],["Carga dinámica","210 kg @ 15,5 Hz"],["Nivel sonoro · IP","<70 dBA · IP24"]],
+    agua:[["Conexión (×3)","3/4\" BSP"],["Presión","2–6 bar"],["Caudal @4 bar","60 l/min"],["Temp. máx.","90 °C (WRAS 85)"]],
+    des:[["Diámetro","Ø 76 mm"],["Capacidad caudal","3,89 l/s"],["Inclinación · codo","2 % · 45°"],["Vapor (V)","consultar STA"]],
+    elec:[
+      ["grp","Sin calefacción (H) / Vapor (V)"],
+      ["H/V","200–240 V","1~ / 2~","2 + PE","2,5","16"],
+      ["H/V","200–240 V","3~","2 + PE","2,5","10"],
+      ["H/V","380–480 V","3~","2 + PE","2,5","6"],
+      ["grp","Calefacción eléctrica (E)"],
+      ["E","200–240 V","3~","3 + PE","25","63"],
+      ["E","380–415 V","3~","3 + PE","10","40"],
+      ["E","440–480 V","3~","3 + PE","10","32"]
+    ],
+    cons:[
+      ["Sin calefacción (H) / Vapor (V)","200–240 V","1~","2,0","13,1–10,9"],
+      ["Sin calefacción (H) / Vapor (V)","200–240 V","3~","1,7","5,8–4,8"],
+      ["Sin calefacción (H) / Vapor (V)","380–480 V","3~","1,7","3,0–2,4"],
+      ["Eléctrica (E)","200–240 V","3~","14,3–20,3","41,9–49,3"],
+      ["Eléctrica (E)","380–415 V","3~","17,1–20,2","26,2–28,4"],
+      ["Eléctrica (E)","440–480 V","3~","17,1–20,3","22,8–24,6"]
+    ],
+    warn:"Transporte con carretilla por la base. Retirar fijaciones de transporte antes de la puesta en marcha."
+  }
+];
+
+const REQ = [
+  ["Conductor","solo cobre"],
+  ["Diferencial","Tipo B · 30 mA superinm."],
+  ["Magnetotérmico","Tipo C · >3 mm · 1/máq."],
+  ["Dist. interruptor–máquina","< 10 m"],
+  ["Conexión a tierra","al borne de la máquina"],
+  ["Par seccionador","1,4 Nm · PZ2/PZ3"]
+];
+
+/* ===================== RENDER ===================== */
+function kvBlock(title, rows, extra){
+  let h = `<div class="block"><div class="bh">${title}${extra?`<em>${extra}</em>`:""}</div>`;
+  rows.forEach(r=>{
+    const v = r[2]!==undefined ? `${r[1]} <i>· ${r[2]}</i>` : r[1];
+    h += `<div class="kv"><span class="k">${r[0]}</span><span class="v">${v}</span></div>`;
+  });
+  return h+`</div>`;
+}
+function elecTable(rows, head){
+  let h = `<div class="block"><div class="tblwrap"><table><thead><tr>`;
+  head.forEach((c,i)=> h+=`<th${i===0?' style="text-align:left"':''}>${c}</th>`);
+  h += `</tr></thead><tbody>`;
+  rows.forEach(r=>{
+    if(r[0]==="grp"){ h+=`<tr class="grp"><td colspan="${head.length}">${r[1]}</td></tr>`; }
+    else { h+=`<tr><th>${r[0]}</th>`+r.slice(1).map(c=>`<td>${c}</td>`).join("")+`</tr>`; }
+  });
+  return h+`</tbody></table></div></div>`;
+}
+function reqBlock(){
+  let h = `<div class="block"><div class="bh">Requisitos eléctricos comunes</div><div class="req">`;
+  REQ.forEach(r=> h+=`<div class="r"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`);
+  return h+`</div></div>`;
+}
+
+function buildFicha(m){
+  return `
+  <div class="hero">
+    <div><h2>${m.id}</h2><div class="sub">lavadora-centrifugadora</div></div>
+    <div class="cap"><b>${m.cap}</b><span>ropa seca 1/9</span></div>
+  </div>
+  <div class="heat">${m.heat.map(x=>`<span>${x}</span>`).join("")}<span>${m.g}</span></div>
+
+  ${kvBlock("Dimensiones", m.dim, "máquina · embalaje")}
+  ${kvBlock("Peso y cargas", m.peso)}
+  ${kvBlock("Agua", m.agua)}
+  ${kvBlock(m.des.some(d=>d[0].includes("Vapor"))?"Desagüe + Vapor":"Desagüe", m.des)}
+
+  <div class="lbl">Espacio de emplazamiento</div>
+  ${kvBlock("Distancias mínimas",[["Utilización (frontal)","1000 mm"],["Pared posterior","500 mm"],["Entre máquinas / lateral","25 mm"],["Ambiente","5–41 °C · HR <90%"],["Ventilación","300 cm²"]])}
+
+  <div class="lbl">Instalación eléctrica · conductor / protección</div>
+  ${elecTable(m.elec,["Calefacción / red","Voltaje","Fases","Conduct.","mm²","A"])}
+
+  <div class="lbl">Consumo eléctrico · potencia / consumo total</div>
+  ${elecTable(m.cons,["Configuración","Voltaje","Fases","kW total","A total"])}
+
+  <div class="lbl">Requisitos eléctricos comunes</div>
+  ${reqBlock()}
+
+  <div class="warn"><b>Antes de intervenir:</b> desconectar y bloquear el seccionador. ${m.warn}</div>
+  `;
+}
+
+/* tabs + fichas */
+const tabsEl = document.getElementById("tabs");
+const mainEl = document.getElementById("main");
+MODELOS.forEach((m,i)=>{
+  const t = document.createElement("button");
+  t.className = "tab"+(i===0?" active":"");
+  t.innerHTML = `${m.id}<small>${m.cap}</small>`;
+  t.onclick = ()=>select(i);
+  tabsEl.appendChild(t);
+
+  const f = document.createElement("div");
+  f.className = "ficha"+(i===0?" show":"");
+  f.id = "f"+i;
+  f.innerHTML = buildFicha(m);
+  mainEl.appendChild(f);
+});
+function select(i){
+  document.querySelectorAll(".tab").forEach((t,k)=>t.classList.toggle("active",k===i));
+  document.querySelectorAll(".ficha").forEach((f,k)=>f.classList.toggle("show",k===i));
+  window.scrollTo({top:0,behavior:"smooth"});
+  localStorage.setItem("lastModel",i);
+  document.querySelectorAll(".tab")[i].scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+}
+const last = localStorage.getItem("lastModel");
+if(last!==null) select(+last);
+
+/* theme */
+const themeBtn = document.getElementById("themeBtn");
+function setTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  themeBtn.textContent = t==="dark"?"☾":"☀";
+  document.querySelector('meta[name=theme-color]').setAttribute("content", t==="dark"?"#06181b":"#10242a");
+  localStorage.setItem("theme",t);
+}
+setTheme(localStorage.getItem("theme")||"light");
+themeBtn.onclick = ()=> setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+
+/* service worker */
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("service-worker.js").catch(()=>{});
+}
+
+/* install prompt + offline toast */
+const toast = document.getElementById("toast");
+let deferred;
+function showToast(html,ms){ toast.innerHTML=html; toast.classList.add("show"); if(ms) setTimeout(()=>toast.classList.remove("show"),ms); }
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault(); deferred=e;
+  showToast(`Instalar en tu móvil <button id="ins">Instalar</button>`);
+  document.getElementById("ins").onclick=async()=>{ toast.classList.remove("show"); deferred.prompt(); deferred=null; };
+});
+window.addEventListener("offline",()=>showToast("Sin conexión · funcionando offline",2500));
+</script>
+</body>
+</html>

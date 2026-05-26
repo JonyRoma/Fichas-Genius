@@ -1,0 +1,17 @@
+{
+  "name": "Girbau Genius · Fichas de instalación",
+  "short_name": "Genius GS70",
+  "description": "Fichas técnicas de instalación de las lavadoras Girbau Genius GS7009–GS7032. Funciona sin conexión.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10242a",
+  "theme_color": "#10242a",
+  "lang": "es",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
