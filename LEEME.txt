@@ -46,5 +46,5 @@ genius-gs70-v1 por genius-gs70-v2 (sube +1 cada vez). Eso fuerza la
 actualización en los móviles que ya la tengan instalada.
 
 ---
-Datos del Manual Girbau Genius · Cód. 11970787 · Rev. 02/0423.
+Datos del Manual Girbau Genius · Cód. 11970787 · Rev. 05/0226 (9 modelos: GS7009–GS7110).
 Instalación y conexiones reservadas al Servicio Técnico Autorizado (STA).

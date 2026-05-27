@@ -142,170 +142,111 @@
 <div class="toast" id="toast"></div>
 
 <footer>
-  GIRBAU S.A. · Cód. 11970787 · Rev. 02/0423 · CE · UKCA<br>
-  Funciona sin conexión · Datos del manual oficial
+  GIRBAU S.A. · Cód. 11970787 · Rev. 05/0226 · CE · UKCA<br>
+  Funciona sin conexión · 9 modelos · Datos del manual oficial
 </footer>
 
 <script>
 /* ===================== DATOS ===================== */
 const MODELOS = [
-  {
-    id:"GS7009", cap:"9,6 kg", g:"Factor G 400",
-    heat:["H · agua caliente","E/ER · eléctrica","Desagüe bomba (opc.)"],
-    dim:[["Altura (A)","1177 mm","1325"],["Anchura (B)","685 mm","720"],["Profundidad (C)","818 mm","870"],["Ø boca de carga","375 mm"],["Ø / long. tambor","536 / 381 mm"]],
-    peso:[["Peso neto","171 kg"],["Peso c/ embalaje","187 kg"],["Carga estática","214 kg"],["Carga dinámica","64 kg @ 19,3 Hz"],["Nivel sonoro · IP","<61 dBA · IP24"]],
-    agua:[["Conexión (×3)","3/4\" BSP"],["Presión","2–6 bar"],["Caudal @4 bar","60 l/min"],["Temp. máx.","90 °C (WRAS 85)"]],
-    des:[["Diámetro","Ø 76 mm"],["Capacidad caudal","3,20 l/s"],["Inclinación mín.","2 %"],["Codo","45°"]],
-    elec:[
-      ["grp","Sin calefacción (H) / Vapor (V) — incl. desagüe bomba"],
-      ["H/V (o desagüe bomba)","200–240 V","1~ / 2~ / 3~","2 + PE","2,5","6"],
-      ["grp","Calefacción eléctrica (E / ER)"],
-      ["E/ER","200–240 V","1~","2 + PE","6","25"],
-      ["E/ER","200–240 V","3~","3 + PE","6","25"],
-      ["E","380–415 V","3N~","3 + N + PE","2,5","16"]
-    ],
-    cons:[
-      ["Sin calefacción (H)","200–240 V","1~","0,5","2,4–2,0"],
-      ["Sin calef. + desagüe bomba","200–240 V","1~","0,6","3,5–2,9"],
-      ["Eléctrica reducida 4 kW (ER)","200–240 V","1~","3,0–4,2","15,2–17,8"],
-      ["Eléctrica normal 6 kW (E)","200–240 V","1~","4,4–6,2","16,0–18,8"],
-      ["Eléctrica normal 6 kW (E)","200–240 V","3~","4,4–6,2","13,3–15,5"],
-      ["Eléctrica normal 6 kW (E)","380–415 V","3~","5,2–6,2","8,8–9,4"]
-    ],
-    warn:"Esperar 5 min para descargar los condensadores del variador. Retirar las fijaciones de transporte (frontal y posterior) antes de la puesta en marcha."
-  },
-  {
-    id:"GS7013", cap:"14,0 kg", g:"Factor G 450",
-    heat:["H · agua caliente","E · eléctrica","V · vapor"],
-    dim:[["Altura (A)","1325 mm","1482"],["Anchura (B)","796 mm","860"],["Profundidad (C)","863 mm","980"],["Ø boca de carga","375 mm"],["Ø / long. tambor","620 / 416 mm"]],
-    peso:[["Peso neto","316 kg"],["Peso c/ embalaje","338 kg"],["Carga estática","379 kg"],["Carga dinámica","115 kg @ 17,9 Hz"],["Nivel sonoro · IP","<60 dBA · IP24"]],
-    agua:[["Conexión (×3)","3/4\" BSP"],["Presión","2–6 bar"],["Caudal @4 bar","60 l/min"],["Temp. máx.","90 °C (WRAS 85)"]],
-    des:[["Desagüe Ø","76 mm · 3,35 l/s"],["Vapor conexión","1/2\" BSP"],["Vapor presión","6 bar (máx 10)"],["Vapor caudal","80 kg/h"]],
-    elec:[
-      ["grp","Sin calefacción (H) / Vapor (V)"],
-      ["H/V","200–240 V","1~ / 2~ / 3~","2 + PE","2,5","8"],
-      ["grp","Calefacción eléctrica (E)"],
-      ["E","200–240 V","3~","3 + PE","10","40"],
-      ["E","380–415 V","3N~","3 + N + PE","6","25"]
-    ],
-    cons:[
-      ["Sin calefacción (H) / Vapor (V)","200–240 V","1~","0,9","5,0–4,2"],
-      ["Eléctrica (E)","200–240 V","3~","8,7–12,3","26,0–30,5"],
-      ["Eléctrica (E)","380–415 V","3~","10,4–12,3","17,0–18,3"]
-    ],
-    warn:"La electroválvula de vapor y el filtro se envían dentro del tambor. Retirar fijaciones de transporte."
-  },
-  {
-    id:"GS7018", cap:"19,6 kg", g:"Factor G 450",
-    heat:["H · agua caliente","E · eléctrica","V · vapor"],
-    dim:[["Altura (A)","1433 mm","1604"],["Anchura (B)","870 mm","922"],["Profundidad (C)","945 mm","1017"],["Ø boca de carga","470 mm"],["Ø / long. tambor","700 / 459 mm"]],
-    peso:[["Peso neto","411 kg"],["Peso c/ embalaje","434 kg"],["Carga estática","499 kg"],["Carga dinámica","119 kg @ 16,9 Hz"],["Nivel sonoro · IP","<63 dBA · IP24"]],
-    agua:[["Conexión (×3)","3/4\" BSP"],["Presión","2–6 bar"],["Caudal @4 bar","60 l/min"],["Temp. máx.","90 °C (WRAS 85)"]],
-    des:[["Desagüe Ø","76 mm · 3,60 l/s"],["Vapor conexión","1/2\" BSP"],["Vapor presión","6 bar (máx 10)"],["Vapor caudal","80 kg/h"]],
-    elec:[
-      ["grp","Sin calefacción (H) / Vapor (V)"],
-      ["H/V","200–240 V","1~ / 2~ / 3~","2 + PE","2,5","8"],
-      ["grp","Calefacción eléctrica (E)"],
-      ["E","200–240 V","3~","3 + PE","16","50"],
-      ["E","380–415 V","3N~","3 + N + PE","10","32"]
-    ],
-    cons:[
-      ["Sin calefacción (H) / Vapor (V)","200–240 V","1~","1,3","6,9–5,8"],
-      ["Eléctrica (E)","200–240 V","3~","10,8–15,4","32,4–38,0"],
-      ["Eléctrica (E)","380–415 V","3~","13,0–15,4","21,2–22,8"]
-    ],
-    warn:"Electroválvula de vapor y filtro dentro del tambor. Retirar fijaciones de transporte."
-  },
-  {
-    id:"GS7024", cap:"26,6 kg", g:"Factor G 400",
-    heat:["H · agua caliente","E · eléctrica","V · vapor"],
-    dim:[["Altura (A)","1470 mm","1660"],["Anchura (B)","975 mm","1064"],["Profundidad (C)","1132 mm","1324"],["Ø boca de carga","470 mm"],["Ø / long. tambor","765 / 520 mm"]],
-    peso:[["Peso neto","589 kg"],["Peso c/ embalaje","626 kg"],["Carga estática","709 kg"],["Carga dinámica","186 kg @ 16,1 Hz"],["Nivel sonoro · IP","<70 dBA · IP24"]],
-    agua:[["Conexión (×3)","3/4\" BSP"],["Presión","2–6 bar"],["Caudal @4 bar","60 l/min"],["Temp. máx.","90 °C (WRAS 85)"]],
-    des:[["Diámetro","Ø 76 mm"],["Capacidad caudal","3,75 l/s"],["Inclinación · codo","2 % · 45°"],["Vapor (V)","consultar STA"]],
-    elec:[
-      ["grp","Sin calefacción (H) / Vapor (V)"],
-      ["H/V","200–240 V","1~ / 2~","2 + PE","2,5","16"],
-      ["H/V","200–240 V","3~","2 + PE","2,5","6"],
-      ["H/V","380–480 V","3~","2 + PE","2,5","6"],
-      ["grp","Calefacción eléctrica (E)"],
-      ["E","200–240 V","3~","3 + PE","25","63"],
-      ["E","380–415 V","3~","3 + PE","10","40"],
-      ["E","440–480 V","3~","3 + PE","10","32"]
-    ],
-    cons:[
-      ["Sin calefacción (H) / Vapor (V)","200–240 V","1~","1,4","9,5–7,9"],
-      ["Sin calefacción (H) / Vapor (V)","200–240 V","3~","1,4","4,4–3,7"],
-      ["Sin calefacción (H) / Vapor (V)","380–480 V","3~","1,4","2,3–1,8"],
-      ["Eléctrica (E)","200–240 V","3~","14,2–20,2","41,5–48,9"],
-      ["Eléctrica (E)","380–415 V","3~","17,0–20,1","26,0–28,2"],
-      ["Eléctrica (E)","440–480 V","3~","17,1–20,2","22,6–24,4"]
-    ],
-    warn:"Transporte con carretilla por la base. Retirar fijaciones de transporte antes de la puesta en marcha."
-  },
-  {
-    id:"GS7028", cap:"30,5 kg", g:"Factor G 400",
-    heat:["H · agua caliente","E · eléctrica","V · vapor"],
-    dim:[["Altura (A)","1470 mm","1660"],["Anchura (B)","975 mm","1064"],["Profundidad (C)","1218 mm","1324"],["Ø boca de carga","470 mm"],["Ø / long. tambor","765 / 597 mm"]],
-    peso:[["Peso neto","627 kg"],["Peso c/ embalaje","664 kg"],["Carga estática","764 kg"],["Carga dinámica","190 kg @ 16,1 Hz"],["Nivel sonoro · IP","<70 dBA · IP24"]],
-    agua:[["Conexión (×3)","3/4\" BSP"],["Presión","2–6 bar"],["Caudal @4 bar","60 l/min"],["Temp. máx.","90 °C (WRAS 85)"]],
-    des:[["Diámetro","Ø 76 mm"],["Capacidad caudal","3,83 l/s"],["Inclinación · codo","2 % · 45°"],["Vapor (V)","consultar STA"]],
-    elec:[
-      ["grp","Sin calefacción (H) / Vapor (V)"],
-      ["H/V","200–240 V","1~ / 2~","2 + PE","2,5","16"],
-      ["H/V","200–240 V","3~","2 + PE","2,5","6"],
-      ["H/V","380–480 V","3~","2 + PE","2,5","6"],
-      ["grp","Calefacción eléctrica (E)"],
-      ["E","200–240 V","3~","3 + PE","25","63"],
-      ["E","380–415 V","3~","3 + PE","10","40"],
-      ["E","440–480 V","3~","3 + PE","10","32"]
-    ],
-    cons:[
-      ["Sin calefacción (H) / Vapor (V)","200–240 V","1~","1,4","9,5–7,9"],
-      ["Sin calefacción (H) / Vapor (V)","200–240 V","3~","1,5","4,7–3,9"],
-      ["Sin calefacción (H) / Vapor (V)","380–480 V","3~","1,5","2,5–2,0"],
-      ["Eléctrica (E)","200–240 V","3~","14,2–20,2","41,5–48,9"],
-      ["Eléctrica (E)","380–415 V","3~","17,0–20,1","26,0–28,2"],
-      ["Eléctrica (E)","440–480 V","3~","17,1–20,2","22,6–24,5"]
-    ],
-    warn:"Transporte con carretilla por la base. Retirar fijaciones de transporte antes de la puesta en marcha."
-  },
-  {
-    id:"GS7032", cap:"35,4 kg", g:"Factor G 400",
-    heat:["H · agua caliente","E · eléctrica","V · vapor"],
-    dim:[["Altura (A)","1478 mm","1660"],["Anchura (B)","1037 mm","1064"],["Profundidad (C)","1223 mm","1324"],["Ø boca de carga","470 mm"],["Ø / long. tambor","825 / 597 mm"]],
-    peso:[["Peso neto","670 kg"],["Peso c/ embalaje","707 kg"],["Carga estática","829 kg"],["Carga dinámica","210 kg @ 15,5 Hz"],["Nivel sonoro · IP","<70 dBA · IP24"]],
-    agua:[["Conexión (×3)","3/4\" BSP"],["Presión","2–6 bar"],["Caudal @4 bar","60 l/min"],["Temp. máx.","90 °C (WRAS 85)"]],
-    des:[["Diámetro","Ø 76 mm"],["Capacidad caudal","3,89 l/s"],["Inclinación · codo","2 % · 45°"],["Vapor (V)","consultar STA"]],
-    elec:[
-      ["grp","Sin calefacción (H) / Vapor (V)"],
-      ["H/V","200–240 V","1~ / 2~","2 + PE","2,5","16"],
-      ["H/V","200–240 V","3~","2 + PE","2,5","10"],
-      ["H/V","380–480 V","3~","2 + PE","2,5","6"],
-      ["grp","Calefacción eléctrica (E)"],
-      ["E","200–240 V","3~","3 + PE","25","63"],
-      ["E","380–415 V","3~","3 + PE","10","40"],
-      ["E","440–480 V","3~","3 + PE","10","32"]
-    ],
-    cons:[
-      ["Sin calefacción (H) / Vapor (V)","200–240 V","1~","2,0","13,1–10,9"],
-      ["Sin calefacción (H) / Vapor (V)","200–240 V","3~","1,7","5,8–4,8"],
-      ["Sin calefacción (H) / Vapor (V)","380–480 V","3~","1,7","3,0–2,4"],
-      ["Eléctrica (E)","200–240 V","3~","14,3–20,3","41,9–49,3"],
-      ["Eléctrica (E)","380–415 V","3~","17,1–20,2","26,2–28,4"],
-      ["Eléctrica (E)","440–480 V","3~","17,1–20,3","22,8–24,6"]
-    ],
-    warn:"Transporte con carretilla por la base. Retirar fijaciones de transporte antes de la puesta en marcha."
-  }
+  {id:"GS7009",cap:"9,6 kg",g:"Factor G 400",nuevo:false,
+   heat:["H · agua caliente","E/Er · eléctrica","Hp · desagüe bomba"],
+   dim:[["Altura (A)","1177 mm","1325"],["Anchura (B)","685 mm","720"],["Profundidad (C)","802 mm","870"],["Ø boca de carga","375 mm"],["Ø / long. tambor","536 / 381 mm"]],
+   peso:[["Peso neto","171 kg"],["Peso c/ embalaje","187 kg"],["Carga estática","214 kg"],["Carga dinámica","64 kg @ 19,3 Hz"],["Nivel sonoro · IP","<61 dBA · IP24"]],
+   agua:[["Conexión (×3)","3/4\" BSP"],["Presión","2–6 bar (0,2–0,6 MPa)"],["Caudal @4 bar","45 l/min"],["Temp. máx.","80 °C (WRAS 85)"]],
+   des:[["Diámetro","Ø 76 mm"],["Capacidad caudal","3,20 l/s"],["Inclinación · codo","2 % · 45°"],["Vapor","no disponible"]],
+   elec:[["grp","Sin calefacción (H/Hp) / Vapor (V)"],["H / Hp","200–240 V","1~ / 2~ / 3~","2 + PE","2,5","6"],["grp","Calefacción eléctrica (E / Er)"],["E/Er","200–240 V","1~","2 + PE","6","25"],["E/Er","200–240 V","3~","3 + PE","6","25"],["E","380–415 V","3N~","3 + N + PE","2,5","16"]],
+   cons:[["Sin calefacción (H)","200–240 V","1~","0,5","2,4–2,0"],["Sin calef. + desagüe bomba (Hp)","200–240 V","1~","0,6","3,5–2,9"],["Eléctrica reducida 4 kW (Er)","200–240 V","1~","3,0–4,2","15,2–17,8"],["Eléctrica normal 6 kW (E)","200–240 V","1~","4,4–6,2","16,0–18,8"],["Eléctrica normal 6 kW (E)","200–240 V","3~","4,4–6,2","13,3–15,5"],["Eléctrica normal 6 kW (E)","380–415 V","3~","5,2–6,2","8,8–9,4"]],
+   warn:"Esperar 5 min para descargar los condensadores del variador. Retirar las fijaciones de transporte antes de la puesta en marcha."},
+
+  {id:"GS7013",cap:"14,0 kg",g:"Factor G 450",nuevo:false,
+   heat:["H · agua caliente","E · eléctrica","V · vapor"],
+   dim:[["Altura (A)","1332 mm","1482"],["Anchura (B)","796 mm","860"],["Profundidad (C)","935 mm","980"],["Ø boca de carga","375 mm"],["Ø / long. tambor","620 / 416 mm"]],
+   peso:[["Peso neto","316 kg"],["Peso c/ embalaje","338 kg"],["Carga estática","379 kg"],["Carga dinámica","115 kg @ 17,9 Hz"],["Nivel sonoro · IP","<60 dBA · IP24"]],
+   agua:[["Conexión (×3)","3/4\" BSP"],["Presión","2–6 bar (0,2–0,6 MPa)"],["Caudal @4 bar","45 l/min"],["Temp. máx.","80 °C (WRAS 85)"]],
+   des:[["Desagüe Ø","76 mm · 3,35 l/s"],["Vapor conexión","1/2\" BSP"],["Vapor presión","6 bar (máx 10)"],["Vapor caudal","80 kg/h"]],
+   elec:[["grp","Sin calefacción (H) / Vapor (V)"],["H/V","200–240 V","1~ / 2~ / 3~","2 + PE","2,5","8"],["grp","Calefacción eléctrica (E)"],["E","200–240 V","3~","3 + PE","10","40"],["E","380–415 V","3N~","3 + N + PE","6","25"]],
+   cons:[["Sin calefacción (H) / Vapor (V)","200–240 V","1~","0,9","5,0–4,2"],["Eléctrica (E)","200–240 V","3~","8,7–12,3","26,0–30,5"],["Eléctrica (E)","380–415 V","3~","10,4–12,3","17,0–18,3"]],
+   warn:"La electroválvula de vapor y el filtro se envían dentro del tambor. Retirar fijaciones de transporte."},
+
+  {id:"GS7018",cap:"19,6 kg",g:"Factor G 450",nuevo:false,
+   heat:["H · agua caliente","E · eléctrica","V · vapor"],
+   dim:[["Altura (A)","1433 mm","1604"],["Anchura (B)","870 mm","922"],["Profundidad (C)","975 mm","1017"],["Ø boca de carga","470 mm"],["Ø / long. tambor","700 / 459 mm"]],
+   peso:[["Peso neto","411 kg"],["Peso c/ embalaje","434 kg"],["Carga estática","499 kg"],["Carga dinámica","119 kg @ 16,9 Hz"],["Nivel sonoro · IP","<63 dBA · IP24"]],
+   agua:[["Conexión (×3)","3/4\" BSP"],["Presión","2–6 bar (0,2–0,6 MPa)"],["Caudal @4 bar","45 l/min"],["Temp. máx.","80 °C (WRAS 85)"]],
+   des:[["Desagüe Ø","76 mm · 3,60 l/s"],["Vapor conexión","1/2\" BSP"],["Vapor presión","6 bar (máx 10)"],["Vapor caudal","80 kg/h"]],
+   elec:[["grp","Sin calefacción (H) / Vapor (V)"],["H/V","200–240 V","1~ / 2~ / 3~","2 + PE","2,5","8"],["grp","Calefacción eléctrica (E)"],["E","200–240 V","3~","3 + PE","16","50"],["E","380–415 V","3N~","3 + N + PE","10","32"]],
+   cons:[["Sin calefacción (H) / Vapor (V)","200–240 V","1~","1,3","6,9–5,8"],["Eléctrica (E)","200–240 V","3~","10,8–15,4","32,4–38,0"],["Eléctrica (E)","380–415 V","3~","13,0–15,4","21,2–22,8"]],
+   warn:"Electroválvula de vapor y filtro dentro del tambor. Retirar fijaciones de transporte."},
+
+  {id:"GS7024",cap:"26,6 kg",g:"Factor G 450",nuevo:false,
+   heat:["H · agua caliente","E · eléctrica","V · vapor"],
+   dim:[["Altura (A)","1470 mm","1660"],["Anchura (B)","975 mm","1064"],["Profundidad (C)","1160 mm","1324"],["Ø boca de carga","470 mm"],["Ø / long. tambor","765 / 520 mm"]],
+   peso:[["Peso neto","589 kg"],["Peso c/ embalaje","626 kg"],["Carga estática","709 kg"],["Carga dinámica","186 kg @ 16,1 Hz"],["Nivel sonoro · IP","<70 dBA · IP24"]],
+   agua:[["Conexión (×3)","3/4\" BSP"],["Presión","2–6 bar (0,2–0,6 MPa)"],["Caudal @4 bar","45 l/min"],["Temp. máx.","80 °C (WRAS 85)"]],
+   des:[["Desagüe Ø","76 mm · 3,75 l/s"],["Vapor conexión","1/2\" BSP"],["Vapor presión","6 bar (máx 10)"],["Vapor caudal","80 kg/h"]],
+   elec:[["grp","Sin calefacción (H) / Vapor (V)"],["H/V","200–240 V","1~ / 2~","2 + PE","2,5","16"],["H/V","200–240 V","3~","3 + PE","2,5","6"],["H/V","380–480 V","3~","3 + PE","2,5","6"],["grp","Calefacción eléctrica (E)"],["E","200–240 V","3~","3 + PE","25","63"],["E","380–415 V","3~","3 + PE","10","40"],["E","440–480 V","3~","3 + PE","10","32"]],
+   cons:[["Sin calefacción / Vapor","200–240 V","1~","1,4","9,5–7,9"],["Sin calefacción / Vapor","200–240 V","3~","1,4","4,4–3,7"],["Eléctrica (E)","200–240 V","3~","14,2–20,2","41,5–48,9"],["Eléctrica (E)","380–415 V","3~","17,0–20,1","26,0–28,2"],["Eléctrica (E)","440–480 V","3~","17,1–20,2","22,6–24,4"]],
+   warn:"Transporte con carretilla por la base. Retirar fijaciones de transporte antes de la puesta en marcha."},
+
+  {id:"GS7028",cap:"30,5 kg",g:"Factor G 450",nuevo:false,
+   heat:["H · agua caliente","E · eléctrica","V · vapor"],
+   dim:[["Altura (A)","1470 mm","1660"],["Anchura (B)","975 mm","1064"],["Profundidad (C)","1245 mm","1324"],["Ø boca de carga","470 mm"],["Ø / long. tambor","765 / 597 mm"]],
+   peso:[["Peso neto","605 kg"],["Peso c/ embalaje","640 kg"],["Carga estática","764 kg"],["Carga dinámica","190 kg @ 16,1 Hz"],["Nivel sonoro · IP","<70 dBA · IP24"]],
+   agua:[["Conexión (×3)","3/4\" BSP"],["Presión","2–6 bar (0,2–0,6 MPa)"],["Caudal @4 bar","45 l/min"],["Temp. máx.","80 °C (WRAS 85)"]],
+   des:[["Desagüe Ø","76 mm · 3,83 l/s"],["Vapor conexión","1/2\" BSP"],["Vapor presión","6 bar (máx 10)"],["Vapor caudal","80 kg/h"]],
+   elec:[["grp","Sin calefacción (H) / Vapor (V)"],["H/V","200–240 V","1~ / 2~","2 + PE","2,5","16"],["H/V","200–240 V","3~","3 + PE","2,5","6"],["H/V","380–480 V","3~","3 + PE","2,5","6"],["grp","Calefacción eléctrica (E)"],["E","200–240 V","3~","3 + PE","25","63"],["E","380–415 V","3~","3 + PE","10","40"],["E","440–480 V","3~","3 + PE","10","32"]],
+   cons:[["Sin calefacción / Vapor","200–240 V","1~","1,4","9,5–7,9"],["Sin calefacción / Vapor","200–240 V","3~","1,5","4,7–3,9"],["Eléctrica (E)","200–240 V","3~","14,2–20,2","41,5–48,9"],["Eléctrica (E)","380–415 V","3~","17,0–20,1","26,0–28,2"],["Eléctrica (E)","440–480 V","3~","17,1–20,2","22,6–24,5"]],
+   warn:"Transporte con carretilla por la base. Retirar fijaciones de transporte antes de la puesta en marcha."},
+
+  {id:"GS7032",cap:"35,4 kg",g:"Factor G 450",nuevo:false,
+   heat:["H · agua caliente","E · eléctrica","V · vapor"],
+   dim:[["Altura (A)","1478 mm","1660"],["Anchura (B)","1037 mm","1064"],["Profundidad (C)","1250 mm","1324"],["Ø boca de carga","470 mm"],["Ø / long. tambor","825 / 597 mm"]],
+   peso:[["Peso neto","655 kg"],["Peso c/ embalaje","690 kg"],["Carga estática","829 kg"],["Carga dinámica","210 kg @ 15,5 Hz"],["Nivel sonoro · IP","<70 dBA · IP24"]],
+   agua:[["Conexión (×3)","3/4\" BSP"],["Presión","2–6 bar (0,2–0,6 MPa)"],["Caudal @4 bar","45 l/min"],["Temp. máx.","80 °C (WRAS 85)"]],
+   des:[["Desagüe Ø","76 mm · 3,89 l/s"],["Vapor conexión","1/2\" BSP"],["Vapor presión","6 bar (máx 10)"],["Vapor caudal","80 kg/h"]],
+   elec:[["grp","Sin calefacción (H) / Vapor (V)"],["H/V","200–240 V","1~ / 2~","2 + PE","2,5","16"],["H/V","200–240 V","3~","3 + PE","2,5","10"],["H/V","380–480 V","3~","3 + PE","2,5","6"],["grp","Calefacción eléctrica (E)"],["E","200–240 V","3~","3 + PE","25","63"],["E","380–415 V","3~","3 + PE","10","40"],["E","440–480 V","3~","3 + PE","10","32"]],
+   cons:[["Sin calefacción / Vapor","200–240 V","1~","2,0","13,1–10,9"],["Sin calefacción / Vapor","200–240 V","3~","1,7","5,8–4,8"],["Eléctrica (E)","200–240 V","3~","14,3–20,3","41,9–49,3"],["Eléctrica (E)","380–415 V","3~","17,1–20,2","26,2–28,4"],["Eléctrica (E)","440–480 V","3~","17,1–20,3","22,8–24,6"]],
+   warn:"Transporte con carretilla por la base. Retirar fijaciones de transporte antes de la puesta en marcha."},
+
+  {id:"GS7040",cap:"43,9 kg",g:"Factor G 450",nuevo:true,
+   heat:["H · agua caliente","E · eléctrica","V · vapor"],
+   dim:[["Altura (A)","1798 mm","1954"],["Altura con tilt (A)","1988 mm"],["Anchura (B)","1406 mm","1480"],["Profundidad (C)","1395 mm","1540"],["Ø boca de carga","558 mm"],["Ø / long. tambor","900 / 621 mm"]],
+   peso:[["Peso neto","1408 kg"],["Peso c/ embalaje","1484 kg"],["Carga estática","1606 kg"],["Carga dinámica","198 kg @ 15,8 Hz"],["Nivel sonoro · IP","<70 dBA · IP24"]],
+   agua:[["Conexión","1\" BSP"],["Presión","2–6 bar (0,2–0,6 MPa)"],["Caudal @4 bar","100 l/min"],["Temp. máx.","80 °C (WRAS 85)"]],
+   des:[["Desagüe Ø","76 mm · 3,89 l/s"],["Vapor conexión","3/4\" BSP"],["Vapor presión","2 bar (máx 6)"],["Vapor caudal","180 kg/h"]],
+   elec:[["grp","Sin calefacción (H) / Vapor (V)"],["H/V","200–240 V","3~","3 + PE","2,5","16"],["H/V","380–480 V","3~","3 + PE","2,5","8"],["grp","Calefacción eléctrica (E)"],["E","200–240 V","3~","3 + PE","25","63"],["E","380–415 V","3~","3 + PE","10","40"]],
+   cons:[["Sin calefacción / Vapor","200–240 V","3~","4,3","13,5–11,2"],["Sin calefacción / Vapor","380–480 V","3~","4,3","7,1–6,5"],["Eléctrica (E)","200–240 V","3~","16,3–22,9","48,4–56,2"],["Eléctrica (E)","380–415 V","3~","19,4–22,8","30,1–32,4"],["Eléctrica (E)","440–480 V","3~","19,5–22,9","26,1–28,1"]],
+   warn:"Máquina pesada (1408 kg neto): verificar capacidad estructural del suelo (carga estática 1606 kg). Altura con tilt 1988 mm: comprobar gálibo. Transporte con medios adecuados."},
+
+  {id:"GS7057",cap:"63,2 kg",g:"Factor G 450",nuevo:true,
+   heat:["H · agua caliente","E · eléctrica","V · vapor"],
+   dim:[["Altura (A)","1926 mm","2086"],["Altura con tilt (A)","2116 mm"],["Anchura (B)","1589 mm","1650"],["Profundidad (C)","1435 mm","1606"],["Ø boca de carga","558 mm"],["Ø / long. tambor","1080 / 621 mm"]],
+   peso:[["Peso neto","1853 kg"],["Peso c/ embalaje","1951 kg"],["Carga estática","2139 kg"],["Carga dinámica","260 kg @ 14,4 Hz"],["Nivel sonoro · IP","<70 dBA · IP24"]],
+   agua:[["Conexión","1\" BSP"],["Presión","2–6 bar (0,2–0,6 MPa)"],["Caudal @4 bar","100 l/min"],["Temp. máx.","80 °C (WRAS 85)"]],
+   des:[["Desagüe Ø","76 mm · 3,89 l/s"],["Vapor conexión","3/4\" BSP"],["Vapor presión","2 bar (máx 6)"],["Vapor caudal","180 kg/h"]],
+   elec:[["grp","Sin calefacción (H) / Vapor (V)"],["H/V","200–240 V","3~","3 + PE","4","20"],["H/V","380–480 V","3~","3 + PE","2,5","10"],["grp","Calefacción eléctrica (E)"],["E","200–240 V","3~","3 + PE","50","100"],["E","380–415 V","3~","3 + PE","25","63"]],
+   cons:[["Sin calefacción / Vapor","200–240 V","3~","4,5","21,1–17,6"],["Sin calefacción / Vapor","380–480 V","3~","4,5","11,1–10,2"],["Eléctrica (E)","200–240 V","3~","23,8–33,9","74,2–86,1"],["Eléctrica (E)","380–415 V","3~","28,5–33,8","46,2–49,7"],["Eléctrica (E)","440–480 V","3~","28,6–33,9","40,1–43,1"]],
+   warn:"Máquina muy pesada (1853 kg neto · carga estática 2139 kg): imprescindible verificar el suelo. Altura con tilt 2116 mm. Transporte con medios adecuados."},
+
+  {id:"GS7110",cap:"122,2 kg",g:"Factor G 450",nuevo:true,
+   heat:["H · agua caliente","E · eléctrica","V · vapor"],
+   dim:[["Altura (A)","2077 mm","2213"],["Altura con tilt (A)","2267 mm"],["Anchura (B)","1789 mm","1910"],["Profundidad (C)","1969 mm","2080"],["Ø boca de carga","684 mm"],["Ø / long. tambor","1310 / 816 mm"]],
+   peso:[["Peso neto","3862 kg"],["Peso c/ embalaje","4007 kg"],["Carga estática","4435 kg"],["Carga dinámica","581 kg @ 13,1 Hz"],["Nivel sonoro · IP","<70 dBA · IP24"]],
+   agua:[["Conexión","2\" BSP"],["Presión","2–6 bar (0,2–0,6 MPa)"],["Caudal @4 bar","ver manual"],["Temp. máx.","80 °C (WRAS 85)"]],
+   des:[["Desagüe Ø","130 mm (5\")"],["Vapor conexión","1\" BSP"],["Vapor presión","2 bar (máx 6)"],["Vapor caudal","360 kg/h"]],
+   elec:[["grp","Sin calefacción (H) / Vapor (V)"],["H/V","200–240 V","3~","3 + PE","16","50"],["H/V","380–480 V","3~","3 + PE","6","25"],["grp","Calefacción eléctrica (E) — consultar STA"]],
+   cons:[["Sin calefacción / Vapor","200–240 V","3~","12,3","38,0–31,7"],["Sin calefacción / Vapor","380–480 V","3~","12,3","20,0–18,3"],["Sin calefacción / Vapor","440–480 V","3~","12,3","17,3–15,8"]],
+   warn:"Máquina industrial muy pesada (3862 kg neto · carga estática 4435 kg · desagüe Ø130 mm · altura con tilt 2267 mm). Instalación reservada al STA; verificación estructural obligatoria. Variantes E de alta potencia: consultar manual/STA."}
 ];
 
 const REQ = [
-  ["Conductor","solo cobre"],
-  ["Diferencial","Tipo B · 30 mA superinm."],
-  ["Magnetotérmico","Tipo C · >3 mm · 1/máq."],
-  ["Dist. interruptor–máquina","< 10 m"],
+  ["Conductor","cobre · flexible"],
+  ["Diferencial","RCD Tipo B Superinmunizado"],
+  ["Magnetotérmico","Tipo D · >3 mm · 1/máq."],
+  ["Diferencial","independiente por máquina"],
   ["Conexión a tierra","al borne de la máquina"],
-  ["Par seccionador","1,4 Nm · PZ2/PZ3"]
+  ["Seccionar","fases (y neutro si lo hay)"]
 ];
 
 /* ===================== RENDER ===================== */
